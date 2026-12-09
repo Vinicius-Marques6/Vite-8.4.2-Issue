@@ -1,0 +1,16 @@
+{
+  "name": "vite-linked-dep-drive-letter-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "repro": "node repro.mjs"
+  },
+  "dependencies": {
+    "axios": "1.22.0",
+    "linked-dep": "file:./linked-dep"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}
