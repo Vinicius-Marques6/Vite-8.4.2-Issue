@@ -19,7 +19,7 @@ for (const drive of [dir[0].toLowerCase(), dir[0].toUpperCase()]) {
   const code = readFileSync(join(assets, bundle), 'utf8')
   // axios keeps its version in a string constant (lib/env/data.js): one occurrence per copy
   const copies = code.split(`"${version('axios')}"`).length - 1
-  const size = (Buffer.byteLength(code) / 1024).toFixed(0)
+  const size = (Buffer.byteLength(code) / 1000).toFixed(2)
   const run = spawnSync(process.execPath, [join(assets, bundle)], { encoding: 'utf8' })
 
   console.log(`cwd ${cwd}: ${copies} cop${copies === 1 ? 'y' : 'ies'} of axios (${size} kB), ${(run.stdout + run.stderr).trim()}`)
